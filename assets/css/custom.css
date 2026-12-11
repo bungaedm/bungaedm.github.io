@@ -459,18 +459,28 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 프로젝트·전체 글: 날짜 + 제목 목록 */
+/* 프로젝트: 카테고리별 날짜와 제목 */
+.jw-project-groups {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+.jw-home .jw-project-groups {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  column-gap: 4rem;
+}
+.jw-project-group > :is(h2, h3) {
+  margin: 0 0 0.5rem;
+  font-family: var(--jw-sans);
+  font-size: 1rem;
+  font-weight: 650;
+}
 .jw-projects-list {
   font-family: var(--jw-sans);
   list-style: none;
-  margin: 0 0 1.5rem;
+  margin: 0;
   padding: 0;
   max-width: var(--jw-measure);
-}
-.jw-home .jw-projects-list {
-  max-width: none;
-  columns: 2 24rem;
-  column-gap: 4rem;
 }
 .jw-projects-list li {
   display: grid;
@@ -812,3 +822,7 @@ body {
 .hextra-sidebar-container:has(a[href^="/posts/"]) .hextra-sidebar-item > a:not(.hextra-sidebar-active-item):hover {
   color: var(--jw-ink);
 }
+
+/* 본문 그림 여러 장 나란히 (프로젝트 글에서 슬라이드 그래프 비교용). 좁은 화면에선 한 줄에 하나 */
+.jw-fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; margin-block: 1.25rem; }
+.jw-fig-row img { width: 100%; height: auto; margin: 0; border-radius: .25rem; }

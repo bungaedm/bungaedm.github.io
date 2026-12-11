@@ -1,4 +1,5 @@
 ---
+project_category: course
 aliases: ["/posts/project/202006_hydrogen_car/", "/posts/202006_hydrogen_car/"]
 date: "2020-06-03T10:08:56+09:00"
 description: null

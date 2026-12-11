@@ -5,6 +5,23 @@
 {{- $prev := cond $reversePagination .PrevInSection .NextInSection -}}
 {{- $next := cond $reversePagination .NextInSection .PrevInSection -}}
 
+{{- if and .IsPage (eq .CurrentSection.Path "/projects") -}}
+  {{- $page := . -}}
+  {{- $pages := slice -}}
+  {{- range partial "project-groups.html" .CurrentSection.RegularPages -}}
+    {{- $pages = $pages | append .pages -}}
+  {{- end -}}
+  {{- range $i, $item := $pages -}}
+    {{- if eq $item.RelPermalink $page.RelPermalink -}}
+      {{- $prev = false -}}
+      {{- $next = false -}}
+      {{- if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end -}}
+      {{- if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
 {{- if eq .Params.prev false }}
   {{- if $reversePagination }}{{ $next = false }}{{ else }}{{ $prev = false }}{{ end -}}
 {{ else }}

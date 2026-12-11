@@ -1,4 +1,5 @@
 ---
+project_category: competition
 aliases: ["/posts/project/202212_credit_scoring/", "/posts/202212_credit_scoring/"]
 org: "2022 연세빅데이터분석경진대회"
 date: "2022-12-25T10:08:56+09:00"
@@ -132,39 +133,181 @@ Generalized Linear Mixed Model
 
 ---
 
-## 3. Presentation
-![Slide01](/images/posts/project/202212_credit_scoring/슬라이드1.PNG)
-![Slide02](/images/posts/project/202212_credit_scoring/슬라이드2.PNG)
-![Slide03](/images/posts/project/202212_credit_scoring/슬라이드3.PNG)
-![Slide04](/images/posts/project/202212_credit_scoring/슬라이드4.PNG)
-![Slide05](/images/posts/project/202212_credit_scoring/슬라이드5.PNG)
-![Slide06](/images/posts/project/202212_credit_scoring/슬라이드6.PNG)
-![Slide07](/images/posts/project/202212_credit_scoring/슬라이드7.PNG)
-![Slide08](/images/posts/project/202212_credit_scoring/슬라이드8.PNG)
-![Slide09](/images/posts/project/202212_credit_scoring/슬라이드9.PNG)
-![Slide10](/images/posts/project/202212_credit_scoring/슬라이드10.PNG)
-![Slide11](/images/posts/project/202212_credit_scoring/슬라이드11.PNG)
-![Slide12](/images/posts/project/202212_credit_scoring/슬라이드12.PNG)
-![Slide13](/images/posts/project/202212_credit_scoring/슬라이드13.PNG)
-![Slide14](/images/posts/project/202212_credit_scoring/슬라이드14.PNG)
-![Slide15](/images/posts/project/202212_credit_scoring/슬라이드15.PNG)
-![Slide16](/images/posts/project/202212_credit_scoring/슬라이드16.PNG)
-![Slide17](/images/posts/project/202212_credit_scoring/슬라이드17.PNG)
-![Slide18](/images/posts/project/202212_credit_scoring/슬라이드18.PNG)
-![Slide19](/images/posts/project/202212_credit_scoring/슬라이드19.PNG)
-![Slide20](/images/posts/project/202212_credit_scoring/슬라이드20.PNG)
-![Slide21](/images/posts/project/202212_credit_scoring/슬라이드21.PNG)
-![Slide22](/images/posts/project/202212_credit_scoring/슬라이드22.PNG)
-![Slide23](/images/posts/project/202212_credit_scoring/슬라이드23.PNG)
-![Slide24](/images/posts/project/202212_credit_scoring/슬라이드24.PNG)
-![Slide25](/images/posts/project/202212_credit_scoring/슬라이드25.PNG)
-![Slide26](/images/posts/project/202212_credit_scoring/슬라이드26.PNG)
-![Slide27](/images/posts/project/202212_credit_scoring/슬라이드27.PNG)
-![Slide28](/images/posts/project/202212_credit_scoring/슬라이드28.PNG)
-![Slide29](/images/posts/project/202212_credit_scoring/슬라이드29.PNG)
-![Slide30](/images/posts/project/202212_credit_scoring/슬라이드30.PNG)
-![Slide31](/images/posts/project/202212_credit_scoring/슬라이드31.PNG)
-![Slide32](/images/posts/project/202212_credit_scoring/슬라이드32.PNG)
-![Slide33](/images/posts/project/202212_credit_scoring/슬라이드33.PNG)
-![Slide34](/images/posts/project/202212_credit_scoring/슬라이드34.PNG)
-![Slide35](/images/posts/project/202212_credit_scoring/슬라이드35.PNG)
+## 3. 발표 내용
+**목표**: 금융사각지대에 놓인 20대를 위한 개선된 신용평가모형 제안 (KCB, 팀 인식없는인식)
+
+### 3-1. 배경
+- 금융권에서 20대 신용평가에 대한 관심이 커지고 있다. 대안신용평가모형, 씬 파일러(금융이력 부족자) 대출 심사 같은 기사가 2022년에 잇따랐다. 신파일러 1,280만 명 중 대다수가 20대다.
+- 20대 스스로도 신용점수에 관심이 많다. "20대 평균 신용점수", "사회초년생 신용점수 올리는 법" 같은 영상이 많이 보이고, 은행은 신용점수 올리기 이벤트를 연다.
+
+### 3-2. 데이터
+KCB 개인 가명정보(모형개발용)
+- 대상: 100만 명. 2021년 12월 말 기준 장기연체자 10만 명 포함 (장기연체: 총연체일수 90일 이상)
+- 기간: 2019년 1월 ~ 2021년 12월, 매월 말 반복측정
+- 크기: 약 3,400만 행 × 153개 열
+
+| 구분 | 주요 변수 |
+| :--- | :--- |
+| 신상 | 성별, 거주지역, 연령 |
+| 카드 | 카드총이용금액, 신용카드건수, 체크카드건수 |
+| 대출 | 대출건수(해지/미해지), 은행업종대출건수 |
+| 연체 | 연체건수, 총연체상환금액, 총연체일수 |
+| 자산 | 보유주택매매가, 총자산평가금액, 순자산평가금액 |
+| APS | 자택주소이력건수, 직장명이력건수, 폰번호이력건수 |
+
+###### 데이터 활용 시 제한점
+| 문제 | 예시 |
+| :--- | :--- |
+| 상단 코딩 | 변수 간 관계 훼손: 전체대출건수 ≠ 업종별 대출건수의 합<br>비율 변수 계산 어려움: 연체건수 51건 → 1건 |
+| 결측치 | 과반수 이상 결측: 1년 내 국민연금 성실납부 여부의 NA 비율 99.9%<br>NA 처리 기준으로 인한 정보 손실: 활성카드기관수 < 3이면 한도금액·한도소진율이 NA |
+| 변수 의미 | 임의적인 정의: 카드개설경과일수가 "최근 12개월 동안 이용내역이 있는 카드" 기준이라, 50대인데 18개월로 나온다 |
+| 기준 혼용 | 해지 / 미해지 / 해제포함, 발생 / 유지가 변수마다 섞여 있다<br>예: 대출건수(미해지), 총연체상환금액(1개월내발생), 총연체일수(6개월내유지)(해제포함) |
+
+### 3-3. 개인신용평가모형
+- 과거 데이터로 미래의 금융리스크를 예측·추정해 우량고객과 불량고객을 나누는 모델이다. 평가모형의 성능이 곧 수익으로 이어진다.
+- 주요 평가 요소: 상환이력, 부채수준, 신용거래기간, 신용형태
+
+| 등급 | NICE (마이크레딧) | KCB (올크레딧) |
+| :--- | :---: | :---: |
+| 1등급 | 900~1000 | 942~1000 |
+| 2등급 | 870~899 | 891~941 |
+| 3등급 | 840~869 | 832~890 |
+| 4등급 | 805~839 | 768~831 |
+| 5등급 | 750~804 | 698~767 |
+| 6등급 | 665~749 | 630~697 |
+| 7등급 | 600~664 | 530~629 |
+| 8등급 | 515~599 | 454~529 |
+| 9등급 | 445~514 | 335~453 |
+| 10등급 | 0~444 | 0~334 |
+
+- 은행 대출과 카드발급은 대체로 7등급까지 가능하고, 사회초년생은 보통 4~6등급에 해당한다.
+- 신용카드 발급 기준은 기존 6등급 이상, 현재는 점수 기준으로 NICE 570점, KCB 541점 이상이다 (2022.04.01 공시).
+
+### 3-4. 문제 제기: 현 모형은 20대에게 불리하다
+현재 대출이 있고 1년 뒤 장기연체를 하지 **않은** 사람들만 골라 연령대별 평균 신용점수를 비교했다. 장기연체를 할 사람이 아니었는데도 20대는 다른 연령대보다 평균 50~80점 낮은 점수를 받았다.
+
+{{< img src="/images/posts/project/202212_credit_scoring/fig/age_score.webp" width="480px" position="center" >}}
+<p style='text-align: center; color: gray'>연령대별 평균 신용점수 (1년 뒤 장기연체하지 않은 대출 보유자)</p>
+
+<div class="jw-fig-row">
+<a href="/images/posts/project/202212_credit_scoring/fig/score_dist.webp"><img src="/images/posts/project/202212_credit_scoring/fig/score_dist.webp" alt="연령대별 신용점수 분포" loading="lazy"></a>
+<a href="/images/posts/project/202212_credit_scoring/fig/overdue_ratio.webp"><img src="/images/posts/project/202212_credit_scoring/fig/overdue_ratio.webp" alt="점수 구간별 연령대별 장기연체비율" loading="lazy"></a>
+</div>
+<p style='text-align: center; color: gray'>왼쪽: 연령대별 신용점수 분포 · 오른쪽: 점수 구간별 장기연체비율 (700점 이상)</p>
+
+- 20대는 점수 분포가 700점대에 몰려 있고 고득점 구간이 얇다.
+- 같은 점수 구간에서 20대의 장기연체비율은 다른 연령대보다 낮다. 같은 점수라도 20대가 더 안전한 셈이다.
+
+<div class="jw-fig-row">
+<a href="/images/posts/project/202212_credit_scoring/fig/payback_rate.webp"><img src="/images/posts/project/202212_credit_scoring/fig/payback_rate.webp" alt="연령대별 연체금액 상환율" loading="lazy"></a>
+<a href="/images/posts/project/202212_credit_scoring/fig/overdue_money.webp"><img src="/images/posts/project/202212_credit_scoring/fig/overdue_money.webp" alt="장기연체자의 연령대별 연체금액" loading="lazy"></a>
+</div>
+<p style='text-align: center; color: gray'>왼쪽: 연령대별 연체금액 상환율 · 오른쪽: 장기연체자의 연령대별 연체금액</p>
+
+장기연체자끼리 비교해도 20대는 상환율이 가장 높고 연체금액은 가장 적다. 20대 장기연체자의 리스크가 상대적으로 작다.
+
+###### 목표와 기대효과
+장기연체를 하지 않을 20대의 저평가된 점수를 보정해, 다른 연령대와 비슷한 수준으로 맞추는 모델을 만든다.
+
+{{< img src="/images/posts/project/202212_credit_scoring/fig/target_after.webp" width="480px" position="center" >}}
+<p style='text-align: center; color: gray'>목표: 20대의 점수를 빨간 영역만큼 보정</p>
+
+- **은행**: 리스크를 정교하게 관리하고, 상환능력 있는 20대를 장기고객으로 확보한다.
+- **20대 고객**: 더 유리한 조건으로 금융상품을 이용한다.
+
+### 3-5. 전처리
+| 단계 | 내용 |
+| :--- | :--- |
+| NA 처리 | NA가 80% 이상인 변수 제거 |
+| Scaling | 수치형 변수 Standard Scaling |
+| 파생변수 | 연체누적일, 연체해제경험, 역전세 여부, 신용카드 이용 비율(체크카드 대비), 신용카드 일시불 금액 비율(할부 대비) |
+| 외부데이터 | 코로나 감염자 수, 코로나 변동, 코스닥 변동, 기준금리 |
+
+{{<expand "파생변수 정의">}}
+1. **연체누적일(미해지)(단위: 월)**: 총연체금액(미해제)이 양수로 유지된 누적 개월 수
+2. **연체해제경험**: 미해제 연체건수, 최근연체해제일자, 최초연체기산일자를 조합해 네 가지로 나눴다.
+    - 최근연체해제일자 → 최근연체해제경과일 (1, 3, 6, 12, 36개월)
+    - 연체 상환 완료 (COMPLETE)
+    - 연체한 적 없음 (NO DELAY)
+    - 연체 중 상환 경험 (NO CLEAR)
+3. **역전세 여부**: 거주지 전세가가 매매가보다 크면 1
+4. **신용카드이용비율(체크카드 대비)(미해지)**: 신용카드건수(미해지) / (체크카드건수(미해지) + 1)
+5. **신용카드 일시불 금액 비율(할부 대비)(해지포함)**: 3개월 내 신용카드 일시불 총이용금액 / 3개월 내 신용카드 할부 총이용금액
+{{</expand>}}
+
+### 3-6. 모형 개발
+**타겟변수(Y)**: 향후 1년간 장기연체 경험 여부
+- 장기연체를 잘 예측하면 20대의 신용점수를 합리적으로 보정할 수 있다.
+- 부도확률(PD)의 단위가 1년이므로 "향후 1년"으로 정했다.
+
+| 단계 | 방법 | 내용 |
+| :--- | :--- | :--- |
+| 1. 변수 선택 | XGBoost | 장기연체에 영향을 주는 주요 변수 선별 |
+| 2. 모델링 | GLMM | 반복측정·그룹 구조(dependency)를 고려해 타겟 예측 |
+| 3. 적용 | 보정 | 장기연체 예측확률로 기존 신용평가모형 개선 |
+
+###### 1) XGBoost로 변수 선택
+- XGBoost는 시점 간 상관(temporal correlation)을 고려하지 못한다.
+- 그래서 시점마다 따로 적합하고, 변수 중요도 순위를 합산해 **Top 20**을 골랐다.
+- 선택된 변수 예: 총연체일수(1개월내유지)(해제포함), 연체기관수(미해제), 저축은행업종대출건수(미해지), 연체누적일(미해지), 연체해제경험
+
+###### 2) GLMM으로 장기연체 예측
+- **훈련 데이터**: 2019년 1월 ~ 2020년 11월. 연령대별·타겟별로 균형 있게 샘플링했다.
+- **테스트 데이터**: 2020년 12월, 14,000명 (기존 고객 12,000명, 신규 고객 2,000명)
+
+| 구분 | 내용 |
+| :--- | :--- |
+| Random Intercept | ID (개인차 보정), 연령대 (연령대별 차이 보정) |
+| Random Slope | 체크카드 대비 신용카드 이용금액 비율, 기준금리 |
+| Temporal Correlation | AR(1), 경시적 자료 특성 활용 |
+| 고정효과: 대출 | 저축은행업종대출건수, 대출기관수, 대출건수, 신용대출건수, 총약정금액, 저축은행업종 담보대출건수 |
+| 고정효과: 연체 | 총연체일수, 연체기관수, 총연체금액, 연체건수, 연체누적일, 연체해제경험 |
+| 고정효과: 카드 | CA유효한도카드 개설기관수, 리볼빙카드건수 |
+| 고정효과: 자산 | 보유주택매매가합계, 보유주택매매가 신뢰수준 |
+| 고정효과: 기타 | 20대 후반 여부, 코스피 변동성, 성별 |
+
+불균형 데이터라 평가지표는 F1-score를 썼다.
+
+| 연령대 | 신규 고객 | 기존 고객 | 전체 |
+| :--- | ---: | ---: | ---: |
+| **20대** | **0.648** | **0.928** | **0.908** |
+| 30대 | 0.759 | 0.951 | 0.939 |
+| 40대 | 0.797 | 0.967 | 0.954 |
+| 50대 | 0.719 | 0.966 | 0.947 |
+| 60대 | 0.706 | 0.968 | 0.959 |
+| 70대 | 0.667 | 0.955 | 0.951 |
+
+기존 고객은 ID 랜덤효과 덕분에 예측이 훨씬 정확했다.
+
+###### 3) 신용점수 보정
+- 장기연체 예측확률로 보조등급인 **장기연체등급**을 만들었다. KCB 등급별 인원 비율(1등급 0.23, 2등급 0.1, 3등급 0.08, …, 10등급 0.01)이 그대로 유지되도록 구간을 나눴다.
+- **적용 대상**: 20대 중 다음 중 하나를 만족하는 사람
+    1. 장기연체 예측확률이 0.7 미만
+    2. 기존 점수가 저평가된 경우 (장기연체등급이 KCB 등급보다 좋은 경우)
+- **보정 폭**: 미장기연체자 기준 20대와 다른 연령대의 평균 점수 차이인 **74점** (0.8~1.2등급)
+
+### 3-7. 결과
+<div class="jw-fig-row">
+<a href="/images/posts/project/202212_credit_scoring/fig/apply_before.webp"><img src="/images/posts/project/202212_credit_scoring/fig/apply_before.webp" alt="장기연체하지 않을 것으로 예상되는 사람들의 보정 전 점수" loading="lazy"></a>
+<a href="/images/posts/project/202212_credit_scoring/fig/apply_after.webp"><img src="/images/posts/project/202212_credit_scoring/fig/apply_after.webp" alt="장기연체하지 않을 것으로 예상되는 사람들의 보정 후 점수" loading="lazy"></a>
+</div>
+<p style='text-align: center; color: gray'>장기연체를 하지 않을 것으로 예상되는 사람들. 왼쪽: 보정 전 · 오른쪽: 보정 후</p>
+
+장기연체를 하지 않을 것으로 예상되는 20대의 점수가 다른 연령대와 비슷한 수준으로 올라갔다.
+
+<div class="jw-fig-row">
+<a href="/images/posts/project/202212_credit_scoring/fig/check_before.webp"><img src="/images/posts/project/202212_credit_scoring/fig/check_before.webp" alt="장기연체할 것으로 예상되는 사람들의 보정 전 점수" loading="lazy"></a>
+<a href="/images/posts/project/202212_credit_scoring/fig/check_after.webp"><img src="/images/posts/project/202212_credit_scoring/fig/check_after.webp" alt="장기연체할 것으로 예상되는 사람들의 보정 후 점수" loading="lazy"></a>
+</div>
+<p style='text-align: center; color: gray'>검증: 장기연체를 할 것으로 예상되는 사람들. 왼쪽: 보정 전 · 오른쪽: 보정 후</p>
+
+반대로 장기연체를 할 것으로 예상되는 사람들은 점수가 거의 바뀌지 않았다. 위험한 고객의 점수까지 올려주지는 않는다는 뜻이다.
+
+### 3-8. 결론
+| 의의 | 중요 Point | 한계점 |
+| :--- | :--- | :--- |
+| 금융 혜택에 취약한 20대에게 긍정적인 신용평가의 새로운 도구 | 균형 잡힌 데이터 | 비재무 데이터의 부재 |
+| Random Effect로 기존 고객에 대해 높은 예측 정확도 | Random Effect | 현금서비스 변수 NA |
+| 시장 안정성과 확장성의 유인 | | 상단 코딩 |
+
+<!-- 원본 발표 슬라이드(슬라이드1~35.PNG)는 static/images/posts/project/202212_credit_scoring/ 에 그대로 남겨두었다. -->

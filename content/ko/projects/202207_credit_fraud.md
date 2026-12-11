@@ -1,4 +1,5 @@
 ---
+project_category: competition
 aliases: ["/posts/project/202207_credit_fraud/", "/posts/202207_credit_fraud/"]
 org: "Dacon"
 date: "2022-08-12T10:08:56+09:00"

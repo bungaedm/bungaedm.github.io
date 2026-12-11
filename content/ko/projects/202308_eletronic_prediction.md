@@ -1,4 +1,5 @@
 ---
+project_category: competition
 aliases: ["/posts/project/202308_eletronic_prediction/", "/posts/202308_eletronic_prediction/"]
 org: "Dacon"
 date: "2023-08-31T10:08:56+09:00"

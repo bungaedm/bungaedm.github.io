@@ -1,4 +1,5 @@
 ---
+project_category: work
 aliases: ["/posts/project/202207_kt_internship/", "/posts/202207_kt_internship/"]
 org: "KT"
 date: "2022-08-25T10:08:56+09:00"

@@ -1,4 +1,5 @@
 ---
+project_category: work
 aliases: ["/posts/project/202310_lghnh_sku_clustering/", "/posts/202310_lghnh_sku_clustering/"]
 org: "LG생활건강"
 date: "2023-10-31T10:08:56+09:00"
