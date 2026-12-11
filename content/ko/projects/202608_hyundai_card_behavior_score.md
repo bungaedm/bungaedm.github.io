@@ -1,6 +1,6 @@
 ---
 project_category: work
-title: "기존 고객 신용평가 모형 개발"
+title: "기존고객 행동평가(BS) 모형 재개발"
 org: "현대카드"
 date: "2026-08-01"
 ---

@@ -5,7 +5,7 @@ org: "LG생활건강"
 date: "2023-10-31T10:08:56+09:00"
 description: null
 draft: false
-title: "유사제품 군집화"
+title: "자재마스터 기반 유사 SKU 군집화"
 weight: 1
 ---
 

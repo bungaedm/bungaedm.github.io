@@ -1,6 +1,6 @@
 ---
 project_category: work
-title: "레저 마케팅 데이터 파이프라인 개발"
+title: "레저 마케팅 지표 개발 및 파이프라인 구축"
 org: "LG CNS"
 date: "2024-09-01"
 ---

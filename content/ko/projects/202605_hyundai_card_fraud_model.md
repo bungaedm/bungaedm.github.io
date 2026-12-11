@@ -1,6 +1,6 @@
 ---
 project_category: work
-title: "카드 신청 사기탐지 모형 개발"
+title: "신규고객 금융사기 예측모형 재개발 (ML 전환)"
 org: "현대카드"
 date: "2026-05-01"
 ---

@@ -853,3 +853,14 @@ a.jw-award:hover { background: color-mix(in srgb, var(--jw-accent) 10%, transpar
   padding: 0;
   list-style: none;
 }
+
+/* 홈 연구: 제목 아래 한두 줄 요약 */
+.jw-research-desc {
+  display: block;
+  margin-top: 0.25rem;
+  max-width: var(--jw-measure);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--jw-muted);
+  text-wrap: pretty;
+}

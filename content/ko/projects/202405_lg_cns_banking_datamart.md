@@ -1,6 +1,6 @@
 ---
 project_category: work
-title: "은행 고객 분석용 데이터마트 구축"
+title: "은행 고객분석용 데이터마트 구축 (Python 전환)"
 org: "LG CNS"
 date: "2024-05-01"
 ---

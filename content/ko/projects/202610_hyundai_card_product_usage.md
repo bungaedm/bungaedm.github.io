@@ -1,6 +1,6 @@
 ---
 project_category: work
-title: "금융상품 이용 가능성 예측 개선"
+title: "금융상품이용 예측모형 Rule 전환"
 org: "현대카드"
 date: "2026-10-01"
 ---

@@ -5,7 +5,7 @@ org: "KT"
 date: "2022-08-25T10:08:56+09:00"
 description: null
 draft: false
-title: "AI Edu 맞춤형 학습법 제공 모델"
+title: "학습성과 예측·수강생 군집화 기반 학습법 제안"
 weight: 1
 ---
 

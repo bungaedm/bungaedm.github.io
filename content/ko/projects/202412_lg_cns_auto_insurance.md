@@ -1,6 +1,6 @@
 ---
 project_category: work
-title: "자동차보험 계약 전환 예측"
+title: "자동차보험 계약률 예측모형 개발"
 org: "LG CNS"
 date: "2024-12-01"
 ---

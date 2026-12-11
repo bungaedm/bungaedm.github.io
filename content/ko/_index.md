@@ -34,6 +34,21 @@ aliases: ["/about/"]
 
 </section>
 
+<section class="jw-section" aria-labelledby="jw-research">
+<h2 id="jw-research">연구</h2>
+
+<ol class="jw-projects-list jw-research not-prose">
+  <li>
+    <time datetime="2023-06">2023.06</time>
+    <span>
+      <a href="/posts/research/ksmoter_debiasing/">KDE SMOTE for Imbalanced Regression Debiasing</a> <span class="jw-award">데이터마이닝학회 우수상</span>
+      <span class="jw-research-desc">회귀 문제의 불균형 데이터를 KDE 기반 오버샘플링으로 보정해, 훈련·평가 데이터의 분포가 달라도 예측이 덜 치우치게 하는 방법. 석사학위논문의 후속 연구.</span>
+    </span>
+  </li>
+</ol>
+
+</section>
+
 <section class="jw-section" aria-labelledby="jw-certs">
 <h2 id="jw-certs">자격</h2>
 
