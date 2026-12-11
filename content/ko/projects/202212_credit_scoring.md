@@ -1,4 +1,5 @@
 ---
+award: "최우수상"
 project_category: competition
 aliases: ["/posts/project/202212_credit_scoring/", "/posts/202212_credit_scoring/"]
 org: "2022 연세빅데이터분석경진대회"

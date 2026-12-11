@@ -11,7 +11,7 @@
       {{- range .pages }}
       <li>
         <time datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "2006.01" }}</time>
-        <span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.org }} <span class="jw-index-topic">{{ . }}</span>{{ end }}</span>
+        <span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.award }} <span class="jw-award">{{ . }}</span>{{ end }}{{ with .Params.org }} <span class="jw-index-topic">{{ . }}</span>{{ end }}</span>
       </li>
       {{- end }}
     </ol>

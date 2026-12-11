@@ -27,6 +27,7 @@
           <span class="jw-tl-label">
             {{- if $teams }}<span class="jw-tl-has-tip">{{ .label }}</span>{{ else }}{{ .label }}{{ end -}}
             <span class="jw-tl-date">{{ replace .start "-" "." }}–{{ if $current }}현재{{ else }}{{ replace .end "-" "." }}{{ end }}</span>
+            {{- with .award }} <a class="jw-award" href="{{ .url }}">{{ .label }}</a>{{ end }}
             {{- with $teams }}
             {{- $last := sub (len .) 1 }}
             <span class="jw-tl-tip">

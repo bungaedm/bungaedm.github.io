@@ -27,38 +27,21 @@ aliases: ["/about/"]
 
 </section>
 
-<div class="jw-split">
-
-<section class="jw-section" aria-labelledby="jw-recent">
-<h2 id="jw-recent">최근 글</h2>
-
-{{< recent-posts 8 >}}
-
-<p class="jw-more"><a href="/all/">전체 글 보기</a></p>
-
-</section>
-
-<section class="jw-section content" aria-labelledby="jw-awards">
-<h2 id="jw-awards">수상</h2>
-
-| 시기 | 내용 |
-|---|---|
-| 2023.06 | 한국데이터마이닝학회 SAS학생논문경진대회 우수상 |
-| 2023.02 | 연세대학교 빅데이터분석 경진대회 최우수상 |
-| 2021.12 | 연세대학교 빅데이터분석 경진대회 우수상 |
-| 2021.01 | NH투자증권 Y&Z 투자자 프로파일링 시각화 경진대회 입선상 (공동 5위) |
-| 2015.12 | 연세대학교 Freshman Seminar 창업 101 최우수상 |
-
-</section>
-
-</div>
-
 <section class="jw-section content jw-projects" aria-labelledby="jw-projects">
 <h2 id="jw-projects">프로젝트</h2>
 
 {{< project-list >}}
 
-다루는 도구: Python, SQL, R, Tableau
+</section>
+
+<section class="jw-section" aria-labelledby="jw-certs">
+<h2 id="jw-certs">자격</h2>
+
+<ul class="jw-certs">
+  <li>빅데이터분석기사</li>
+  <li>ADsP <span class="jw-index-topic">데이터분석 준전문가</span></li>
+  <li>SQLD <span class="jw-index-topic">SQL 개발자</span></li>
+</ul>
 
 </section>
 

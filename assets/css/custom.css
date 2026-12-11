@@ -826,3 +826,30 @@ body {
 /* 본문 그림 여러 장 나란히 (프로젝트 글에서 슬라이드 그래프 비교용). 좁은 화면에선 한 줄에 하나 */
 .jw-fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; margin-block: 1.25rem; }
 .jw-fig-row img { width: 100%; height: auto; margin: 0; border-radius: .25rem; }
+
+/* 수상 배지: 프로젝트 목록·이력 타임라인 */
+.jw-award {
+  display: inline-block;
+  margin-inline-start: 0.5em;
+  padding: 0 0.45em;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--jw-accent);
+  white-space: nowrap;
+  vertical-align: 0.1em;
+  text-decoration: none;
+}
+a.jw-award:hover { background: color-mix(in srgb, var(--jw-accent) 10%, transparent); }
+
+/* 자격: 한 줄 나열, 좁은 화면에서는 줄바꿈 */
+.jw-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
