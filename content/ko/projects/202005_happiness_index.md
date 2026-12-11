@@ -8,9 +8,8 @@ title: "행복지수 예측"
 weight: 1
 ---
 
-# ESC 2020 SPRING Final Project
-- 분석기간: 2020 May ~ 2020 June
-- 연세대학교 통계학회 ESC 2020년 봄학기에 진행한 파이널 프로젝트 내용이다.
+**기간** 2020.05–2020.06
+**구분** 연세대 통계학회 ESC 2020 봄학기 파이널 프로젝트
 
 ## My Role
 **1. <span style='background-color: #ffbf00'>행복</span>에 대한 학술적 자료 정리**

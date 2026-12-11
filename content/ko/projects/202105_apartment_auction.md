@@ -8,9 +8,8 @@ title: "아파트 경매가격 예측"
 weight: 1
 ---
 
-# ESC 2021 SPRING Final Project
-- 분석기간: 2021 May ~ 2021 June
-- 연세대학교 통계학회 ESC 2021년 봄학기에 진행한 파이널 프로젝트 내용이다. 베이지안 회귀분석 코딩 파트를 맡았다.
+**기간** 2021.05–2021.06
+**구분** 연세대 통계학회 ESC 2021 봄학기 파이널 프로젝트
 
 ## My Role
 1. 베이지안 회귀분석 코딩
@@ -43,7 +42,7 @@ weight: 1
 - 2년 동안 서울·부산에서 진행된 아파트 경매 약 2,700건. 이상치를 제거하고 **1,878건**을 사용했다.
 - 목표는 경매 물건의 **낙찰가(Hammer_price)** 예측이다.
 
-###### 수치형 변수
+**수치형 변수**
 | 변수 | 설명 |
 | :--- | :--- |
 | Claim_price | 경매 신청인의 청구금액 |
@@ -55,7 +54,7 @@ weight: 1
 | Auction_duration(month) | 최종경매일 − 최초경매일 |
 | kospi, rain, temp_mean/min/max | 월별 코스피 지수, 강수량, 평균·최저·최고 기온 (외부 데이터) |
 
-###### 명목형 변수
+**명목형 변수**
 | 변수 | 설명 |
 | :--- | :--- |
 | Auction_class | 경매구분 (강제 / 임의) |
@@ -77,11 +76,11 @@ weight: 1
 `$$y_2 = \frac{\text{Hammer\_price}}{\text{Minimum\_sales\_price}}$$`
 
 ### 3. 전처리
-###### 수치형: MinMax Scaling
+**수치형: MinMax Scaling**
 - 스케일링 후 음수가 있으면 예측값이 음수로 나와 잔차가 커지는 경우가 있어, 0~1 사이로 매핑했다.
 - Degree_of_height는 이미 비율이라 제외했다.
 
-###### 명목형: Platt's probability
+**명목형: Platt's probability**
 가변수(0/1)를 그대로 쓰지 않고, 각 가변수를 종속변수로 두고 나머지 변수로 로지스틱 회귀를 적합한 뒤 **cutoff를 거치기 전의 확률**로 바꿔 넣었다. 예를 들어 Seoul(1 = 서울, 0 = 부산)은 "서울일 확률"이 된다. 이산형 변수를 연속형으로 바꾸는 효과가 있다.
 
 | 변수 | 로지스틱 회귀 Accuracy |
@@ -98,7 +97,7 @@ weight: 1
 ### 4. 베이지안 회귀 (BMA)
 g-prior를 둔 선형회귀에서 변수 포함 여부 `$z_j \in \{0, 1\}$`를 Gibbs sampler로 뽑아, 자주 뽑힌 변수 조합을 고르는 방식이다. R 패키지 없이 Python으로 직접 구현했다.
 
-###### 주변우도 `$\log p(y | X_z)$`
+**주변우도 `$\log p(y | X_z)$`**
 ```python
 def lpy_X(y, X, g = len(y), nu0 = 1):
     n = X.shape[0]
@@ -121,7 +120,7 @@ def lpy_X(y, X, g = len(y), nu0 = 1):
 ```
 * 슬라이드 원본 그대로 옮겼다. 정확한 식은 마지막 항이 `- lgamma(nu0/2)`인데, 모든 모형에 똑같이 붙는 상수라 모형 비교 결과에는 영향이 없다.
 
-###### g-prior 사후분포에서 `$\beta, \sigma^2$` 뽑기
+**g-prior 사후분포에서 `$\beta, \sigma^2$` 뽑기**
 ```python
 def lm_gprior(y, X, g=X.shape[0], nu0=1):
     s20 = sum(sm.OLS(y, X).fit().resid**2) / sm.OLS(y, X).fit().df_resid
@@ -138,7 +137,7 @@ def lm_gprior(y, X, g=X.shape[0], nu0=1):
     return beta, s2
 ```
 
-###### Gibbs sampler로 `$z$` 갱신
+**Gibbs sampler로 `$z$` 갱신**
 변수를 무작위 순서로 돌면서 `$z_j$`를 하나씩 뒤집어 보고, 주변우도 비에 따라 받아들일지 정한다.
 ```python
 tmp = X.shape[1]-1  # 독립변수 개수 -1
@@ -158,7 +157,7 @@ for s in np.arange(0, S, 1):
     BETA2[s,:] = beta
 ```
 
-###### 변수 선택 결과
+**변수 선택 결과**
 1,000번 반복에서 가장 많이 뽑힌 `$z$`(1,000번 중 531번)를 최종 모형으로 썼다. 2~5위 조합의 비율은 0.117, 0.064, 0.034, 0.032로 1위와 차이가 컸다.
 
 <div class="jw-fig-row">
@@ -184,7 +183,7 @@ for s in np.arange(0, S, 1):
 | Rent | 0.372 |
 | Auction_duration(month) | −0.001 |
 
-###### 예측
+**예측**
 1. 비율 `$y_2$`를 예측한다 (y2_pred).
 2. 여기에 최저매각가격을 곱해 낙찰가로 되돌린다 (y_pred).
 3. 낙찰가는 최저매각가격보다 낮을 수 없으므로, y_pred와 최저매각가격 중 큰 값을 최종 예측값으로 쓴다.

@@ -9,9 +9,9 @@ title: "신용카드 사기거래 탐지"
 weight: 1
 ---
 
-# 신용카드 사기거래 탐지 AI 경진대회
-- 분석기간: 2022 July ~ 2022 August
-- 본 대회는 `DACON`에서 매월 주최하는 경진대회 중 하나이다. 
+**기간** 2022.07–2022.08
+**구분** DACON 월간 경진대회
+
 - 본 대회의 핵심은 `Unsupervised Anomaly Detection`이었다. Validation Data에는 Class가 주어지기는 했지만, 단순통계정보 외에는 정보를 사용할 수는 없는 것이 규정이었다. Train Data에서 어떤 것이 사기거래 데이터인지 모르는 상태에서 찾아내는 것이 어려운 부분이었다.
 - [대회 링크](https://dacon.io/competitions/official/235930/overview/description)
 
@@ -46,7 +46,7 @@ GAN의 아이디어를 AutoEncoder에 적용하여 시도해보았다.
 이상치인데도 불구하고 정상데이터와 특징이 비슷한 경우에는 AutoEncoder로 탐지하기가 어려웠다. (당연히 분포를 가정한 모수적 방법도 이를 구분해내기 어려웠다.) 그래서 GAN에서 Generator와 Discriminator가 적대적으로 학습하는 것에서 착안하여 Adversarial Training을 적용해보았다. 구체적인 구현은 아래 `Code 2`에 적어두었다.
 
 **2. Hyperparameter에 민감하다**
-Unsupervised Learning의 특성상, hyperparameter에 민감했다. 소수점 셋째자리의 변화에도 민감했다. 가령, AutoEncoder with Adversarial Training에서 코사인유사도를 통해 비교할 때, threshold을 0.995로 정했을 때와 0.996으로 정했을 때의 결과가 상이했다. 그리고 번외로 하나 더 이야기하자면, 이번 대회를 준비하면서 정말 다양한 모델들을 구현해보았는데 SEED에도 민감했다...
+Unsupervised Learning의 특성상, hyperparameter에 민감했다. 소수점 셋째자리의 변화에도 민감했다. 가령, AutoEncoder with Adversarial Training에서 코사인유사도를 통해 비교할 때, threshold을 0.995로 정했을 때와 0.996으로 정했을 때의 결과가 상이했다. 그리고 번외로 하나 더 이야기하자면, 이번 대회를 준비하면서 정말 다양한 모델들을 구현해보았는데 SEED에도 민감했다…
 
 ## 3. Models I Have Tried
 - MCD
