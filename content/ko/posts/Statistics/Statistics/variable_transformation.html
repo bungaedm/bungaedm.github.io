@@ -1,0 +1,92 @@
+---
+collapsible: false
+date: "2021-04-03T10:08:56+09:00"
+description: null
+draft: false
+title: 변수 변환
+weight: 2
+aliases: ["/posts/variable_transformation/"]
+---
+
+<script src="/rmarkdown-libs/header-attrs/header-attrs.js"></script>
+
+
+<div id="variable-transformation" class="section level1">
+<h1>Variable Transformation</h1>
+<div id="변수변환" class="section level3">
+<h3>변수변환</h3>
+</div>
+</div>
+<div id="적분" class="section level1">
+<h1>1. 적분</h1>
+<p>변수변환은 적분할 때 유용하게 쓰인다. 예를 들어, 아래와 같은 경우를 생각해보자.</p>
+<p><span class="math display">\[\int_1^5 \frac{2x}{x^2+1}dx\]</span>
+이때는 <code>$x^2+1 = t$</code>로 치환해서 적분해주면, <code>$2xdx = dt$</code>로 바뀌므로</p>
+<p><span class="math display">\[\int_2^{26}\frac{1}{t}dt = \Big[log\ t\Big]_{2}^{26} = log13\]</span></p>
+<p>이렇게 쉽게 구할 수 있다.</p>
+<div id="확률변수" class="section level2">
+<h2>2. 확률변수</h2>
+<p>하지만 꼭 적분할 때만 변수변환이 유용한 것은 아니다. 베이지안이 prior를 부여할 때 확률변수를 변수변환해가며 생각하는 경우가 있는데, 이에 대해서 아래에서 이야기해보도록 하겠다.</p>
+<div id="일변수" class="section level3">
+<h3>2-1. 일변수</h3>
+<p>우선은 일변수일 때 예시는 <a href="/posts/statistics/bayesian/jeffrey_prior/">Jeffrey’s Prior</a>를 이야기하는 포스팅에서 살펴보면 될 것이다.</p>
+<blockquote>
+<p>예를 들어, <code>$p(\theta) \propto 1$</code>라고 uninformative prior를 주자. 그리고 <code>$ \phi = exp(\theta)$</code>라고 가정해보자.</p>
+</blockquote>
+<p><span class="math display">\[\begin{align}
+p(\phi) &amp;= p(\theta) \bigg|\frac{d\theta}{d\phi}\bigg| \\
+&amp;\propto \frac{1}{\phi} \neq 1
+\end{align}\]</span></p>
+</div>
+<div id="다변수" class="section level3">
+<h3>2-2. 다변수</h3>
+<p>이를 다변수로 확장하여 생각해보자. 그러기 위해서는 일단 이변수로 생각해보는 걸 연습하자.</p>
+<p><span class="math display">\[p(X, Y) = p(\alpha, \beta) \times |J| \text{ where } J = 
+\begin{vmatrix} 
+\frac{\partial\alpha}{\partial X} &amp; \frac{\partial\alpha}{\partial Y} \\
+\frac{\partial\beta}{\partial X} &amp; \frac{\partial\beta}{\partial Y}
+\end{vmatrix} \]</span>
+Bayesian의 Hierarchical Model 중에서 Beta-Binomial Model의 <code>$\alpha, \beta$</code>에 대해 hyperprior를 줄 때, 어떤 모습의 확률을 부여해주어야할지 고민하다가 아래와 같은 hyperprior를 주기로 했다고 한다. 자세한 이야기는 <a href="/posts/statistics/bayesian/fcb08/">관련 포스팅</a>을 살펴보자. 여기서는 변수변환 그 자체에만 주목해보자.</p>
+<p><span class="math display">\[p\Big(log\frac{\alpha}{\beta}, (\alpha+\beta)^{-\frac{1}{2}}\Big) \propto 1\]</span>
+왜 이렇게 hyperprior를 주었는지에 대해서는 차치하고서라도, 일단 이것을 우리는 간단하게 해보자. 그러기 위해서는 이변수 차원에서의 변수변환이 필요하다. <code>$log\frac{\alpha}{\beta} = X, (\alpha+\beta)^{-\frac{1}{2}} = Y$</code>라고 생각하고 변수 변환을 해보자. <br> <br></p>
+<p>STEP1. Jacobian(J) 구하기</p>
+<p><span class="math display">\[\begin{align}
+X &amp;= log\frac{\alpha}{\beta} \\
+\rightarrow e^X &amp; = \frac{\alpha}{\beta} \\
+\end{align} \\\]</span></p>
+<p><span class="math display">\[\rightarrow \begin{cases}
+\alpha = \beta\cdot e^X \\
+\beta = \alpha\cdot e^{-X}
+\end{cases} \\\]</span></p>
+<p><span class="math display">\[\therefore \begin{cases}
+\frac{\partial\alpha}{\partial X} = \beta\cdot e^X  = \beta \cdot \frac{\alpha}{\beta} = \alpha\\
+\frac{\partial\beta}{\partial X} = -\alpha\cdot e^{-X}  = -\alpha \cdot \frac{\beta}{\alpha} = -\beta
+\end{cases}
+\]</span>
+<br></p>
+<p><span class="math display">\[\begin{align}
+Y &amp;= (\alpha + \beta)^{-\frac{1}{2}} \\
+Y^{-2} &amp;= \alpha + \beta \\
+\therefore \frac{\partial\alpha}{\partial Y} &amp;= \frac{\partial\beta}{\partial Y} = -2\cdot Y^{-3} = -2(\alpha+\beta)^{\frac{3}{2}}
+\end{align}\]</span></p>
+<p><br></p>
+<p><span class="math display">\[\begin{align}
+\therefore J &amp;= \begin{vmatrix} 
+\frac{\partial\alpha}{\partial X} &amp; \frac{\partial\alpha}{\partial Y} \\
+\frac{\partial\beta}{\partial X} &amp; \frac{\partial\beta}{\partial Y}
+\end{vmatrix} \\
+&amp;= \begin{vmatrix}
+\alpha &amp; -2(\alpha+\beta)^{\frac{3}{2}} \\
+-\beta &amp; -2(\alpha+\beta)^{\frac{3}{2}}
+\end{vmatrix} \\
+&amp;= -2\alpha(\alpha+\beta)^{\frac{3}{2}} -2\beta(\alpha+\beta)^{\frac{3}{2}} \\
+&amp;= -2(\alpha+\beta)^{\frac{5}{2}}
+\end{align}\]</span></p>
+<p>STEP2. 대입하기</p>
+<p><span class="math display">\[p\Big(log\frac{\alpha}{\beta}, (\alpha+\beta)^{-\frac{1}{2}}\Big) \propto 1 \\
+p(\alpha, \beta) |J| \propto 1 \\
+p(\alpha, \beta) \cdot 2(\alpha+\beta)^{\frac{5}{2}} \propto 1 \\
+p(\alpha, \beta) \propto (\alpha+\beta)^{-\frac{5}{2}}\]</span></p>
+</div>
+</div>
+</div>

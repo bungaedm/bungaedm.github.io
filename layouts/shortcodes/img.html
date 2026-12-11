@@ -1,0 +1,5 @@
+{{- /* 예전 zdoc 문법 유지: {{< img src="..." width="500px" position="center" >}} */ -}}
+<figure style="{{ if eq (.Get "position") "center" }}text-align:center;{{ end }}">
+  <img src="{{ .Get "src" }}" alt="{{ .Get "alt" | default (.Get "caption") }}" loading="lazy" style="display:inline-block;{{ with .Get "width" }}width:{{ . }};{{ end }}max-width:100%;">
+  {{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

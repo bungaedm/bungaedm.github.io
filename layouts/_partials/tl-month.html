@@ -1,0 +1,3 @@
+{{- /* "YYYY-MM" → x축 시작(from년 1월)부터 그 달 시작까지의 개월 수 */ -}}
+{{- $p := split .ym "-" -}}
+{{- return add (mul (sub (int (index $p 0)) .from) 12) (sub (int (strings.TrimLeft "0" (index $p 1))) 1) -}}

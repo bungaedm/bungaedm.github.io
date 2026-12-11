@@ -1,0 +1,4 @@
+{{- /* 공부 기록(docs) 글: 제목 아래 작성일. 블로그 글은 테마가 이미 표시 */ -}}
+{{- if and .IsPage (eq .Type "docs") (not .Date.IsZero) }}
+<p class="jw-meta not-prose"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time></p>
+{{- end }}

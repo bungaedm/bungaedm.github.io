@@ -1,0 +1,16 @@
+{{- /* 홈 최근 글 목록: 공부 기록(posts)의 글을 최신순으로. 사용: {{< recent-posts 8 >}} */ -}}
+{{- $n := .Get 0 | default 8 -}}
+{{- $pages := where (where site.RegularPages "Section" "posts") "Date.IsZero" false -}}
+{{- with first $n $pages.ByDate.Reverse }}
+<ol class="jw-recent not-prose">
+  {{- range . }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span class="jw-recent-meta">{{ with .Parent }}{{ .Title }}{{ end }}</span>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01" }}</time>
+  </li>
+  {{- end }}
+</ol>
+{{- else }}
+<p class="jw-recent-meta">아직 글이 없습니다.</p>
+{{- end }}

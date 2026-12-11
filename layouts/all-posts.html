@@ -1,0 +1,30 @@
+{{- /* 전체 글: 공부 기록 전체를 최신순으로, 연도별 색인 (content/ko/all.md 에서 layout: all-posts) */ -}}
+{{ define "main" }}
+  <div class="hx:mx-auto hx:flex hextra-max-page-width">
+    {{ partial "sidebar.html" (dict "context" . "disableSidebar" true "displayPlaceholder" true) }}
+    <article class="hx:w-full hx:break-words hx:flex hx:min-h-[calc(100vh-var(--hextra-navbar-height))] hx:min-w-0 hx:justify-center hx:pb-8">
+      <main id="content" class="hx:w-full hx:min-w-0 hextra-max-content-width hx:px-6 hx:pt-4 hx:md:px-12">
+        {{ partial "custom/page-begin.html" . }}
+        <div class="content">
+          {{ if .Title }}<h1>{{ .Title }}</h1>{{ end }}
+          {{ .Content }}
+        </div>
+        {{- $pages := where (where site.RegularPages "Section" "posts") "Date.IsZero" false -}}
+        {{- range $pages.ByDate.Reverse.GroupByDate "2006" }}
+          <section class="jw-index" aria-labelledby="y{{ .Key }}">
+            <h2 id="y{{ .Key }}" class="jw-index-year">{{ .Key }}</h2>
+            <ol>
+              {{- range .Pages }}
+              <li>
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+                <span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Parent }} <span class="jw-index-topic">{{ .Title }}</span>{{ end }}</span>
+              </li>
+              {{- end }}
+            </ol>
+          </section>
+        {{- end }}
+        {{ partial "custom/page-end.html" . }}
+      </main>
+    </article>
+  </div>
+{{- end -}}

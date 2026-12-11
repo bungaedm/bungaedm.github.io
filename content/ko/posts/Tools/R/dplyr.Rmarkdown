@@ -1,0 +1,256 @@
+---
+collapsible: false
+date: "2021-02-21T10:08:56+09:00"
+description: null
+draft: false
+title: dplyr
+weight: 2
+aliases: ["/posts/r/dplyr/", "/posts/dplyr/"]
+---
+
+# dplyr 패키지 훑어보기
+```{r warning=FALSE, message=FALSE}
+library(tidyverse)
+library(MASS)
+```
+
+# 목차
+1. rowwise
+1-1. pmax
+2. slice
+3. relocate
+4. lag, lead
+5. between, near
+6. coalsece
+7. recode
+8. first, last, nth
+9. rownames_to_column, column_to_rownames
+10. bind_rows, bind_cols
+11. mutate_all, mutate_if
+12. inner_join, left_join, right_join, full_join
+13. semi_join, anti_join
+
+### 데이터
+{{< expand "data" >}}
+```{r tmp & survey}
+tmp <- tibble(x=round(rnorm(n=5, mean=5, sd=1)),
+       y=round(rnorm(n=5, mean=5, sd=3)),
+       z=round(rnorm(n=5, mean=5, sd=5)))
+tmp
+
+data(survey)
+glimpse(survey)
+```
+{{< /expand >}}
+
+#### 1. rowwise()
+행별로 최대값 구하기
+{{< expand "rowwise 예시" >}}
+```{r}
+#올바른 버전
+tmp %>%
+  rowwise() %>% 
+  mutate(max = max(x,y,z))
+
+#잘못된 버전
+tmp %>%
+  mutate(max = max(x,y,z))
+```
+{{< /expand >}}
+
+#### 1-1. pmax
+그런데 사실은 여기서 `rowwise`를 사용하지 않고, `pmax`를 사용하면 보다 간단하게 구할 수 있기도 하다.
+{{< expand "pmax 예시" >}}
+```{r}
+#간단한 버전
+tmp %>% 
+  mutate(max = pmax(x,y,z))
+```
+{{< /expand >}}
+
+#### 2. slice()
+행 선택
+{{<expand "slice 예시">}}
+```{r}
+# choose 10 rows with smallest 10 pulse values.
+survey %>%
+  slice_min(Pulse, n = 10)
+# choose 10 columns with greatest 10 pulses values.
+survey %>%
+  slice_max(Pulse, n = 10)
+# randomly select 10 rows.
+survey %>%
+  slice_sample(n = 10)
+# randomly select 10% of the data observations.
+survey %>%
+  slice_sample(prop = .05)
+```
+{{</expand>}}
+
+#### 3. relocate()
+relocate: changes the order of the columns.
+{{<expand "relocate 예시">}}
+```{r}
+# move columns with factor variables to the front
+survey %>%
+  relocate(where(is.factor)) %>% colnames()
+# move Pulse before Height
+survey %>%
+  relocate(Pulse, .before = Height) %>% colnames()
+# move Pulse to the end
+survey %>%
+  relocate(Pulse, .after = last_col()) %>% colnames()
+```
+{{</expand>}}
+
+#### 4. lag(), lead()
+{{<expand "lag, lead 예시">}}
+```{r}
+lag(1:5)
+lag(1:5, n = 2)
+lag(1:5, default = 0)
+
+lead(1:5)
+lead(1:5, default = 6)
+```
+{{</expand>}}
+
+#### 5. between(), near()
+{{<expand "between, near 예시">}}
+```{r}
+# between: >=, <= 조건을 한번에 사용하기
+between(1:12, 7, 9)
+
+# near: ==의 안전한 버전(특히 소수점 계산시)
+sqrt(2) ^ 2 == 2
+near(sqrt(2) ^ 2, 2)
+```
+{{</expand>}}
+
+#### 6. coalesce()
+각 위치별로 NA가 아닌 값을 첫번째 값을 반환
+{{<expand "coalesce 예시">}}
+```{r}
+library(tidyverse)
+a <- NA
+b <- 3
+c <- 5
+coalesce(a,b,c)
+
+# 응용: coalesce를 NA imputation으로 활용하기
+x <- sample(c(1:5, NA, NA, NA))
+coalesce(x, 0)
+
+y <- c(1, 2, NA, NA, 5)
+z <- c(NA, NA, 3, 4, 5)
+coalesce(y, z)
+
+vecs <- list(
+  c(1, 2, NA, NA, 5),
+  c(NA, NA, 3, 4, 5)
+)
+coalesce(!!!vecs)
+```
+{{</expand>}}
+
+#### 7. recode()
+case_when의 특수한 형태로서 데이터를 교체할 때 사용할 수 있을 것이다.
+{{<expand "recode 예시">}}
+```{r}
+tmp_char <- sample(c("a", "b", "c"), 10, replace = TRUE)
+recode(tmp_char, a = "Apple")
+recode(tmp_char, a = "Apple", b = "Banana")
+recode(tmp_char, a = "Apple", b = "Banana", .default = NA_character_)
+
+# 숫자형은 아래와 같이 ``표시가 들어가야 한다.
+tmp_num <- sample(c(1,2,3), 10, replace=TRUE)
+recode(tmp_num, `1`=5)
+
+# !!!을 활용하면, python에서 dictionary 형태로 활용하는 것처럼 쓸 수 있다.
+level_key <- c(a = "apple", b = "banana", c = "carrot")
+recode(tmp_char, !!!level_key)
+```
+{{</expand>}}
+
+#### 8. first(), last(), nth()
+첫번째, 마지막 또는 특정 위치에 있는 요소를 반환하는 함수이다.
+{{<expand "first, last, nth 예시">}}
+```{r}
+x <- 1:10
+y <- 10:1
+
+first(x)
+last(y)
+nth(x, 3)
+nth(y, 4)
+```
+{{</expand>}}
+
+#### 9. rownames_to_column(), column_to_rownames()
+{{<expand "rownames_to_column, column_to_rownames 예시">}}
+```{r}
+a <- rownames_to_column(iris, var = "C")
+head(a)
+b <- column_to_rownames(a, var = "C")
+head(b)
+```
+{{</expand>}}
+
+#### 10. bind_rows(), bind_cols()
+기존의 rbind랑 cbind 대신에 활용하면 될 것 같다.
+{{<expand "bind_rows, bind_cols 예시">}}
+```{r}
+# bind_rows
+one_r <- starwars[1:4, ]
+two_r <- starwars[9:12, ]
+three_r <- starwars[9:12, 3]
+bind_rows(one_r, two_r)
+bind_rows(one_r, three_r) # 에러 안 뜸. NA로 채움
+
+# bind_cols
+one_c <- starwars[,1:4]
+two_c <- starwars[,7:9]
+three_c <- starwars[10:50,7:9]
+bind_cols(one_c, two_c)
+# bind_cols(one_c, three_c) # 에러 뜸, bind_rows와 차이점
+```
+{{</expand>}}
+
+#### 11. mutate_all, mutate_if
+모든 변수를 다 특정 함수를 거친 형태로 바꾸거나, 조건을 주어서 특정 함수를 거친 형태로 바꾸는 함수이다.
+{{<expand "mutate_all, mutate_if 예시">}}
+```{r}
+iris  %>% mutate_all(as.integer) %>% head() # Species까지 integer로 바꿔버림
+
+iris %>% mutate_if(is.double, as.integer) %>% head()
+```
+{{</expand>}}
+
+#### 12. inner_join, left_join, right_join, full_join
+SQL에서 봤던 join 함수가 역시나 그대로 있다. 그런데 친절하게 무엇을 기준으로 join 했는지도 위에 알려줘서 좋은 것 같다.
+{{<expand "join 예시">}}
+```{r}
+band_members
+band_instruments
+
+band_members %>% inner_join(band_instruments)
+band_members %>% left_join(band_instruments)
+band_members %>% right_join(band_instruments)
+band_members %>% full_join(band_instruments)
+```
+{{</expand>}}
+
+#### 13. semi_join, anti_join
+{{<expand "semi_join, anti_join 예시">}}
+```{r}
+#이미 조인된 결과값
+band_members %>% inner_join(band_instruments) 
+#band_members 중 join될 값 확인
+band_members %>% semi_join(band_instruments) 
+#band_members 중 join되지 않을 값 확인
+band_members %>% anti_join(band_instruments) 
+```
+{{</expand>}}
+
+###### 참고
+[1] slice와 relocate 예시는 slack `슬기로운통계생활`을 참고하였습니다.

@@ -1,0 +1,55 @@
+{{- /* 홈 이력 타임라인: data/timeline.yaml 을 소속별 가로 막대(간트)로 그림. 스타일은 assets/css/custom.css 의 .jw-tl */ -}}
+{{- $d := site.Data.timeline -}}
+{{- $from := index $d.range 0 -}}
+{{- $to := index $d.range 1 -}}
+{{- $total := mul (sub $to $from) 12 -}}
+{{- $nowStr := now.Format "2006-01" -}}
+<figure class="jw-tl not-prose" aria-label="{{ $from }}년부터 현재까지의 이력 타임라인">
+  <div class="jw-tl-axis" aria-hidden="true">
+    {{- range seq (add $from 1) (sub $to 1) }}
+      <span class="jw-tl-tick{{ if modBool (sub . $from) 2 }} is-minor{{ end }}" style="--x: {{ div (mul (sub . $from) 1200.0) $total }}%">{{ . }}</span>
+    {{- end }}
+  </div>
+  {{- range $d.groups }}
+  <section class="jw-tl-group">
+    <h3 class="jw-tl-name">{{ .name }}</h3>
+    <ol>
+      {{- range sort .items "start" "desc" }}
+        {{- $current := not .end -}}
+        {{- $end := .end -}}
+        {{- $sm := partial "tl-month.html" (dict "ym" .start "from" $from) -}}
+        {{- $em := add (partial "tl-month.html" (dict "ym" (.end | default $nowStr) "from" $from)) 1 -}}
+        {{- $len := sub $em $sm -}}
+        {{- $l := div (mul $sm 100.0) $total -}}
+        {{- $w := div (mul $len 100.0) $total -}}
+        {{- $teams := .teams | default slice -}}
+        <li class="jw-tl-row{{ if $current }} is-now{{ end }}{{ if gt $l 52 }} is-end{{ end }}{{ if $teams }} has-teams{{ end }}" style="--l: {{ $l }}%; --w: {{ $w }}%"{{ if $teams }} tabindex="0"{{ end }}>
+          <span class="jw-tl-label">
+            {{- if $teams }}<span class="jw-tl-has-tip">{{ .label }}</span>{{ else }}{{ .label }}{{ end -}}
+            <span class="jw-tl-date">{{ replace .start "-" "." }}–{{ if $current }}현재{{ else }}{{ replace .end "-" "." }}{{ end }}</span>
+            {{- with $teams }}
+            {{- $last := sub (len .) 1 }}
+            <span class="jw-tl-tip">
+              {{- range $i, $t := . }}
+                {{- $tEnd := "" -}}
+                {{- if lt $i $last }}{{ $tEnd = ((time (printf "%s-01" (index $teams (add $i 1)).start)).AddDate 0 -1 0).Format "2006.01" }}{{ else if $current }}{{ $tEnd = "현재" }}{{ else }}{{ $tEnd = replace $end "-" "." }}{{ end }}
+                <span class="jw-tl-tip-row{{ if eq $i $last }} is-last{{ end }}">{{ $t.name }} <span class="jw-tl-date">{{ replace $t.start "-" "." }}–{{ $tEnd }}</span></span>
+              {{- end }}
+            </span>
+            {{- end }}
+          </span>
+          <span class="jw-tl-bar" aria-hidden="true">
+            {{- $last := sub (len $teams) 1 -}}
+            {{- range $i, $t := $teams }}
+              {{- $ts := partial "tl-month.html" (dict "ym" $t.start "from" $from) -}}
+              {{- $te := $em -}}
+              {{- if lt $i $last }}{{ $te = partial "tl-month.html" (dict "ym" (index $teams (add $i 1)).start "from" $from) }}{{ end -}}
+              <span class="jw-tl-seg{{ if eq $i $last }} is-last{{ end }}" style="--sl: {{ div (mul (sub $ts $sm) 100.0) $len }}%; --sw: {{ div (mul (sub $te $ts) 100.0) $len }}%"></span>
+            {{- end -}}
+          </span>
+        </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+</figure>

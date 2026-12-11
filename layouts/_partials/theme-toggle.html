@@ -1,0 +1,6 @@
+{{- /* Hextra theme-toggle 덮어쓰기: 메뉴 없이 밝은/어두운 전환 버튼 하나. 동작은 assets/js/core/theme.js */ -}}
+{{- $iconHeight := .iconHeight | default 24 -}}
+<button type="button" class="jw-theme-toggle {{ .class }}" aria-label="어두운 테마" aria-pressed="false" title="밝은/어두운 테마 바꾸기">
+  {{- partial "utils/icon.html" (dict "name" "moon" "attributes" (printf `height=%d class="jw-theme-moon" aria-hidden="true"` $iconHeight)) -}}
+  {{- partial "utils/icon.html" (dict "name" "sun" "attributes" (printf `height=%d class="jw-theme-sun" aria-hidden="true"` $iconHeight)) -}}
+</button>

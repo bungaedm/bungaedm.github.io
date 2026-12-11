@@ -1,0 +1,6 @@
+{{- /* 예전 zdoc 문법 유지: {{< alert theme="danger" >}} → Hextra callout (빨강) */ -}}
+{{- $class := "hx:border-red-200 hx:bg-red-100 hx:text-red-900 hx:dark:border-red-200/30 hx:dark:bg-red-900/30 hx:dark:text-red-200" -}}
+{{- if ne (.Get "theme") "danger" -}}
+  {{- $class = "hx:border-amber-200 hx:bg-amber-100 hx:text-amber-900 hx:dark:border-amber-200/30 hx:dark:bg-amber-900/30 hx:dark:text-amber-200" -}}
+{{- end -}}
+{{- partial "shortcodes/callout.html" (dict "content" (.Inner | markdownify) "emoji" "" "icon" "exclamation" "class" $class) -}}

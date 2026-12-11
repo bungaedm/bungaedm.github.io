@@ -1,0 +1,39 @@
+# 홈 이력 타임라인 데이터 (layouts/shortcodes/timeline.html)
+# start/end: YYYY-MM, end 가 비어 있으면 현재 진행 중
+# teams: 소속 팀 (선택). 라벨에는 안 보이고 마우스·포커스 때 기간과 함께 보임. 여러 개면 막대를 구간으로 나눔
+range: [2013, 2027]   # x축: 2013년 1월 ~ 2026년 12월
+groups:
+  - name: 일
+    items:   # 라벨은 회사 이름만, 팀(소속)은 마우스를 올리면 보임
+      - label: 현대카드
+        start: "2025-01"
+        teams:   # 사내 팀 이동: 한 막대 안에서 구간 색으로 구분
+          - { name: 카드리스크관리팀, start: "2025-01" }
+          - { name: 금융Credit팀, start: "2026-12" }
+      - label: LG CNS
+        start: "2024-01"
+        end: "2024-12"
+        teams: [{ name: CX Analytics&Insights팀, start: "2024-01" }]
+      - label: LG생활건강 (인턴)
+        start: "2023-09"
+        end: "2023-10"
+        teams: [{ name: 데이터 & 머신러닝 Project, start: "2023-09" }]
+      - label: KT (인턴)
+        start: "2022-07"
+        end: "2022-08"
+        teams: [{ name: 컨버전스연구소 AI Edu Tech Project S-TF, start: "2022-07" }]
+  - name: 학업·연구
+    items:
+      - { label: 연세대 통계데이터사이언스 대학원, start: "2021-09", end: "2023-08" }
+      - { label: DM Lab (김현중 교수님), start: "2021-09", end: "2023-08" }
+      - { label: BK21 데이터사이언스연구소, start: "2022-03", end: "2023-08" }
+      - { label: 성격사회심리학 연구실 RA, start: "2016-09", end: "2016-12" }
+  - name: 활동
+    items:
+      - { label: 통계학회 ESC 학술부·총무, start: "2020-03", end: "2021-08" }
+      - { label: 통계청 대학생 기자단, start: "2019-03", end: "2019-12" }
+      - { label: 공군 레이더접근관제(RAPCON), start: "2017-03", end: "2019-02" }
+      - { label: KSCY 인문계열 컨퍼런스 총괄, start: "2015-03", end: "2017-08" }
+      - { label: 멋쟁이사자처럼 4기, start: "2016-03", end: "2016-09" }
+      - { label: Psy-World 설립·운영, start: "2015-06", end: "2015-11" }
+      - { label: 하나고 심리학 동아리 LIOM, start: "2013-03", end: "2014-02" }

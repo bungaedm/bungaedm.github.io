@@ -1,32 +1,16 @@
-# Bundler cache
-.bundle
-vendor
-Gemfile.lock
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
 
-# Jekyll cache
-.jekyll-cache
-.jekyll-metadata
-_site
-
-# RubyGems
-*.gem
-
-# NPM dependencies
-node_modules
-package-lock.json
-
-# IDE configurations
-.idea
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-!.vscode/tasks.json
-
-# Misc
-_sass/vendors
-assets/js/dist
-
-# Hidden system files
-*~
 .DS_Store
-Thumbs.db
+public/
+resources/
+.hugo_build.lock
+
+# 예전 Chirpy(Jekyll) 로컬 빌드 잔여물
+.bundle/
+.jekyll-cache/
+_site/
+vendor/
+Gemfile.lock

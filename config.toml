@@ -1,0 +1,79 @@
+baseURL = "https://bungaedm.github.io/"
+title = "JW Blog"
+theme = "hextra"
+languageCode = "ko"
+defaultContentLanguage = "ko"
+contentDir = "content/ko"
+hasCJKLanguage = true
+
+copyright = "&copy; Jiwoo Son"
+enableEmoji = true
+enableRobotsTXT = true
+ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "\\.knit\\.md$", "\\.utf8\\.md$"]
+
+[markup]
+  [markup.goldmark.renderer]
+    hardWraps = true  # 기존 글들이 줄바꿈을 그대로 쓰는 전제로 작성됨
+    unsafe = true
+  [markup.highlight]
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+
+[taxonomies]
+  tag = "tags"
+
+[[menu.main]]
+  name = "공부 기록"
+  pageRef = "/posts"
+  weight = 1
+[[menu.main]]
+  name = "프로젝트"
+  pageRef = "/projects"
+  weight = 2
+[[menu.main]]
+  name = "Search"
+  weight = 4
+  [menu.main.params]
+    type = "search"
+[[menu.main]]
+  name = "GitHub"
+  url = "https://github.com/bungaedm"
+  weight = 5
+  [menu.main.params]
+    icon = "github"
+[[menu.main]]
+  name = "테마"
+  weight = 6
+  [menu.main.params]
+    type = "theme-toggle"
+
+[params]
+  description = "통계 · 머신러닝 · 데이터 분석 기록"
+  [params.navbar]
+    displayTitle = true
+    displayLogo = false
+    width = "wide"
+  [params.page]
+    width = "wide"
+  [params.theme]
+    default = "light"
+    displayToggle = false  # 상단 메뉴(theme-toggle)로 옮김
+  [params.footer]
+    displayPoweredBy = false
+  [params.search]
+    enable = true
+    type = "flexsearch"
+    [params.search.flexsearch]
+      index = "content"
+      tokenize = "full"  # 한국어는 단어 중간 검색이 필요해서 forward 대신 full
+  [params.blog.list]
+    displayTags = true
+    sortBy = "date"
+    sortOrder = "desc"
+  [params.highlight.copy]
+    enable = true
+    display = "hover"
+  [params.imageZoom]
+    enable = true

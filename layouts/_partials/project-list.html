@@ -1,0 +1,11 @@
+{{- /* 프로젝트 목록: content/ko/projects 의 글을 최신순으로. 제목 옆 org(대회·회사) 표시 */ -}}
+{{- with site.GetPage "/projects" }}
+<ol class="jw-projects-list not-prose">
+  {{- range .RegularPages.ByDate.Reverse }}
+  <li>
+    <time datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "2006.01" }}</time>
+    <span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.org }} <span class="jw-index-topic">{{ . }}</span>{{ end }}</span>
+  </li>
+  {{- end }}
+</ol>
+{{- end }}
