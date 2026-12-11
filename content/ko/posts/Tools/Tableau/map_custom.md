@@ -12,7 +12,7 @@ aliases: ["/posts/tableau/map_custom/", "/posts/map_custom/"]
 본 포스팅은 [WeViz 유튜브](https://www.youtube.com/watch?v=quZfx68_erE)를 적극 참고하였습니다.
 
 ## 결과물
-{{< img src="/images/posts/tableau/map_custom.png" width="1000px" position="center" >}} 
+{{< img src="/images/posts/tableau/map_custom.PNG" width="1000px" position="center" >}} 
 
 ## 1. 기본 수정
   - [맵] - [맵 계층]

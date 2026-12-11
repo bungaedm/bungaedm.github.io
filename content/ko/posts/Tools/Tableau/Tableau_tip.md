@@ -2,7 +2,7 @@
 collapsible: false
 date: "2021-07-11T10:08:56+09:00"
 description: null
-draft: false
+draft: true  # 내용이 거의 없어 숨김 (2026-12), 지우지 말 것
 title: Tableau 꿀팁
 weight: 1
 aliases: ["/posts/tableau/tableau_tip/", "/posts/tableau_tip/"]

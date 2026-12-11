@@ -12,7 +12,7 @@ aliases: ["/posts/gibbs_sampler/"]
 ## Gibbs Sampler
 
 #### 기본 원리
-(추후 업데이트)
+조건부 분포를 번갈아 뽑아 결합 사후분포를 근사하는 원리와 MCMC 진단은 [Gibbs Sampling (FCB 6장)](/posts/statistics/bayesian/fcb06/)에 정리했다. 이 글에서는 회귀모형 예시와 Gibbs sampler의 종류를 다룬다.
 
 #### 예시
 

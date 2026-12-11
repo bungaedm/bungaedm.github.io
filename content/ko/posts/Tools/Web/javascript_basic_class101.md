@@ -2,7 +2,7 @@
 collapsible: false
 date: "2023-11-05T10:09:56+09:00"
 description: Javascript 기초 (클래스101)
-draft: false
+draft: true  # 내용이 거의 없어 숨김 (2026-12), 지우지 말 것
 title: Javascript 기초 (클래스101)
 weight: 1
 aliases: ["/posts/javascript/javascript_basic_class101/", "/posts/javascript_basic_class101/"]
