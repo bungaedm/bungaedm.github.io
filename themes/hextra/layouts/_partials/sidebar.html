@@ -159,26 +159,7 @@
   {{- end -}}
   {{- $hasItems := or (gt (len $items) 0) $useMainMenuEntries -}}
 
-  {{- if eq $context.Path "/projects" -}}
-    {{- if $level }}<div class="hextra-sidebar-children hx:overflow-hidden"><ul class="hx:ltr:pl-3 hx:rtl:pr-3">{{ end -}}
-    {{- range partial "project-groups.html" $items -}}
-      <li class="hx:mt-3 hx:first:mt-0">
-        <span class="hx:block hx:px-2 hx:py-1.5 hx:text-sm hx:font-semibold hx:text-gray-900 hx:dark:text-gray-100">{{ .title }}</span>
-        <ul class="hx:flex hx:flex-col hx:gap-1">
-          {{- range .pages -}}
-            {{- $active := eq $pageURL .RelPermalink -}}
-            <li>
-              {{- template "sidebar-item-link" dict "context" . "active" $active "open" false "title" (partial "utils/title" .) "link" .RelPermalink -}}
-              {{- if and $toc $active (ne .Params.toc false) -}}
-                {{- template "sidebar-toc" dict "page" . -}}
-              {{- end -}}
-            </li>
-          {{- end -}}
-        </ul>
-      </li>
-    {{- end -}}
-    {{- if $level }}</ul></div>{{ end -}}
-  {{- else if $hasItems -}}
+  {{- if $hasItems -}}
     {{- if eq $level 0 -}}
       {{- if $useMainMenuEntries -}}
         {{- /* Mixed list: page entries render trees; url entries render leaf links. */ -}}
